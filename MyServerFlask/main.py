@@ -3,6 +3,7 @@ from flask import Flask, render_template, url_for, request, make_response, redir
 from data import db_session, jobs_api
 from flask_login import LoginManager, login_user, login_required, logout_user
 from data.Forms import LoginForm, RegisterForm
+from flask_restful import reqparse, abort, Api, Resource
 
 from data.users import User
 from data.jobs import Jobs
@@ -10,6 +11,8 @@ import datetime as dt
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'yandexlyceum_secret_key'
+
+api = Api(app)
 
 login_manager = LoginManager()
 login_manager.init_app(app)
