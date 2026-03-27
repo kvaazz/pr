@@ -19,10 +19,10 @@ class UsersResource(Resource):
         return jsonify({'users': user.to_dict(
             only=('id', 'surname', 'age', 'name', 'position', 'speciality', 'address', 'email', 'modified_date'))})
 
-    def delete(self, news_id):
-        abort_if_user_not_found(news_id)
+    def delete(self, user_id):
+        abort_if_user_not_found(user_id)
         session = db_session.create_session()
-        news = session.get(News, news_id)
-        session.delete(news)
+        user = session.get(User, user_id)
+        session.delete(user)
         session.commit()
         return jsonify({'success': 'OK'})

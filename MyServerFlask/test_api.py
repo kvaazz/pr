@@ -1,7 +1,10 @@
 from requests import get, post
 
 
-print(get('http://localhost:8080/api/jobs/4').json())
+print(get('http://localhost:8080/api/v2/users/1').json())
+
+
+# print(get('http://localhost:8080/api/jobs/4').json())
 # print(get('http://localhost:8080/api/hgfhfgh').json())
 # print(get('http://localhost:8080/api/jobs/aaa').json())
 # print(get('http://localhost:8080/api/jobs').json())
