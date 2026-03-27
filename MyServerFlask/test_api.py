@@ -1,8 +1,16 @@
 from requests import get, post
 
-
 print(get('http://localhost:8080/api/v2/users/1').json())
-
+print(get('http://localhost:8080/api/v2/users').json())
+print(post('http://localhost:8080/api/v2/users',
+           json={'surname': "asd",
+                 'age': 2,
+                 'name': "asd",
+                 'position': "asd",
+                 'speciality': "asd",
+                 'address': "asd",
+                 'email': "qwe@qwe.ru",
+                 'hashed_password': "123"}).json())
 
 # print(get('http://localhost:8080/api/jobs/4').json())
 # print(get('http://localhost:8080/api/hgfhfgh').json())

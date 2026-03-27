@@ -117,8 +117,9 @@ def reqister():
 def main():
     db_session.global_init("db/mars_explorer.db")
     app.register_blueprint(jobs_api.blueprint)
-    # # для списка объектов
-    # api.add_resource(users_resources.NewsListResource, '/api/v2/news')
+
+    # для списка объектов
+    api.add_resource(users_resources.UsersListResource, '/api/v2/users')
 
     # для одного объекта
     api.add_resource(users_resources.UsersResource, '/api/v2/users/<int:user_id>')
